@@ -9,6 +9,24 @@ pipeline {
             }
         }
 
+stage('Diagnose Environment') {
+    steps {
+        sh '''
+            echo "Current user:"
+            whoami
+
+            echo "Current PATH:"
+            echo "$PATH"
+
+            echo "Docker location:"
+            command -v docker || true
+
+            echo "Docker binary:"
+            ls -l /usr/bin/docker
+        '''
+    }
+}
+
         stage('Build Docker Image') {
             steps {
                 sh 'docker build -t python-jenkins-cicd:v1 .'
