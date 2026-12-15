@@ -9,23 +9,34 @@ pipeline {
             }
         }
 
-stage('Diagnose Environment') {
+
+	stage('Diagnose Environment') {
     steps {
         sh '''
-            echo "Current user:"
+            echo "=== HOSTNAME ==="
+            hostname
+
+            echo "=== CURRENT DIRECTORY ==="
+            pwd
+
+            echo "=== OPERATING SYSTEM ==="
+            cat /etc/os-release
+
+            echo "=== USER ==="
             whoami
 
-            echo "Current PATH:"
-            echo "$PATH"
-
-            echo "Docker location:"
+            echo "=== DOCKER LOCATION ==="
             command -v docker || true
 
-            echo "Docker binary:"
-            ls -l /usr/bin/docker
+            echo "=== FILESYSTEM ==="
+            ls -ld /usr/bin
+            ls -l /usr/bin/docker || true
         '''
     }
 }
+
+
+
 
         stage('Build Docker Image') {
             steps {
