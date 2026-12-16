@@ -55,7 +55,7 @@ pipeline {
                 sh 'docker run --rm python-jenkins-cicd:v1'
             }
         }
-    }
+    
 
 		
 stage('Push to Docker Hub') {
@@ -88,6 +88,9 @@ stage('Push to Docker Hub') {
     }
 }
 
+
+	}
+	
 
     post {
         success {
