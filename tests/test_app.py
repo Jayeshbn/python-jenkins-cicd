@@ -5,7 +5,7 @@ def test_home():
     client = app.test_client()
     response = client.get("/")
     assert response.status_code == 200
-    assert response.data.decode() == "Hello from DevOps CI/CD Pipeline!"
+    assert response.data.decode() == "Hello from Automation CI/CD Pipeline!"
 
 def test_health():
     client = app.test_client()
